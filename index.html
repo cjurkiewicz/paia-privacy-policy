@@ -96,7 +96,7 @@
     <main>
         <article>
             <h1>Paia Privacy Policy</h1>
-            <p class="meta"><strong>Effective date:</strong> April 18, 2026</p>
+            <p class="meta"><strong>Effective date:</strong> November 30, 2026</p>
             <p class="lede">Paia is designed as a local-first AI assistant. Core AI responses, document storage, and chat history are intended to remain on your device rather than being stored on app-owned servers.</p>
 
             <h2>Information We Access</h2>
@@ -107,6 +107,8 @@
                 <li>Face ID or Touch ID for unlocking the app.</li>
                 <li>Documents or text that you choose to import into the app for your personal knowledge base.</li>
                 <li>Text that you enter in chats, notes, and profile fields inside the app.</li>
+                <li>Audio from the microphone while you are using the Listen or Summarize features. Audio is transcribed on your device and the recording is deleted afterwards.</li>
+                <li>Your approximate location, only if you turn on &ldquo;Place context&rdquo; in the Listen tab. It is off unless you turn it on.</li>
             </ul>
 
             <h2>How Information Is Stored</h2>
@@ -124,6 +126,9 @@
                 <li>Searching your imported documents to answer questions in Personal Mode.</li>
                 <li>Supporting voice input and voice output features.</li>
                 <li>Protecting access to the app using biometrics and a PIN.</li>
+                <li>Writing short notes about what Paia hears, in the Listen tab.</li>
+                <li>Summarizing a recording you make in the Summarize tab.</li>
+                <li>Carrying on a spoken conversation while you drive, in CarPlay.</li>
             </ul>
 
             <h2>Data Collection and Sharing</h2>
@@ -133,8 +138,15 @@
             </div>
             <p>If you use voice input, speech recognition is configured to run on device when supported by the device and language configuration.</p>
 
-            <h2>Third-Party Services</h2>
-            <p>Paia may connect to a third-party file host only to download the AI model required for local inference. At the time of writing, that host is Hugging Face. Use of that download service may be subject to the third party’s own privacy practices.</p>
+            <h2>Network Connections</h2>
+            <p>Once the AI model has been downloaded, Paia works without a network connection. The connections below are the only ones the app makes, and each one is listed here in full.</p>
+            <ol>
+                <li><strong>Downloading the AI model (required, once).</strong> On first use Paia downloads the model from a third-party file host so it can run locally. At the time of writing that host is Hugging Face. No chat content, notes, or documents are sent.</li>
+                <li><strong>Live web lookups (optional, off by default).</strong> There are two separate switches, one on the Listen tab and one on the Knowledge tab. Turning on one does not turn on the other. When a switch is on, Paia may look up background on a subject that came up. What leaves your device is only a short subject phrase that the on-device model extracted &mdash; for example &ldquo;Kansas City Chiefs&rdquo; &mdash; never your transcript and never the question you typed. The sources are Wikipedia (en.wikipedia.org), Open-Meteo (api.open-meteo.com and geocoding-api.open-meteo.com) for weather, openFDA (api.fda.gov) for published medication label text, and Frankfurter (api.frankfurter.dev) for European Central Bank reference exchange rates. Requests carry no identifier and are not cached.</li>
+                <li><strong>Place context (optional, off by default).</strong> If you turn this on in the Listen tab, Paia asks Apple to turn your coordinates into a place name, using the location services built into iOS. Your coordinates are not sent to the developer and are not kept after the session. When Paia looks up weather, it sends a city name, never your coordinates.</li>
+                <li><strong>Downloading the optional natural voice (optional).</strong> If you choose the downloadable voice in Settings, Paia fetches a speech model from a GitHub release. No personal data is sent, and the voice runs entirely on your device once installed. Removing it in Settings deletes it.</li>
+            </ol>
+            <p>None of these connections send your conversations, notes, or documents anywhere. Use of the third-party services named above may be subject to those parties’ own privacy practices.</p>
 
             <h2>Data Retention and Control</h2>
             <p>Because data is stored locally on your device, you can remove it by deleting content within the app or uninstalling the app. Removing the app from your device will remove app container data stored by Paia, subject to iOS behavior and any device backup settings you have enabled.</p>
